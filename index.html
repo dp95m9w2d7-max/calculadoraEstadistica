@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Varianza</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+        .card {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Calculadora de Varianza</h1>
+
+    <label>Ingresa los datos (separados por comas):</label>
+    <input type="text" id="datos" placeholder="Ejemplo: 5, 8, 10, 12">
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div class="result" id="resultado"></div>
+</div>
+
+<script>
+function calcular() {
+    const input = document.getElementById("datos").value;
+    const numeros = input.split(",").map(n => parseFloat(n)).filter(n => !isNaN(n));
+
+    if (numeros.length < 2) {
+        document.getElementById("resultado").innerHTML =
+            "Necesitas al menos 2 datos 👀";
+        return;
+    }
+
+    const n = numeros.length;
+    const media = numeros.reduce((a, b) => a + b, 0) / n;
+
+    const sumaCuadrados = numeros.reduce((total, num) => {
+        return total + Math.pow(num - media, 2);
+    }, 0);
+
+    const varianzaPoblacional = sumaCuadrados / n;
+    const varianzaMuestral = sumaCuadrados / (n - 1);
+
+    document.getElementById("resultado").innerHTML = `
+        <strong>Resultados:</strong><br>
+        Media: ${media.toFixed(2)}<br>
+        Varianza poblacional: ${varianzaPoblacional.toFixed(2)}<br>
+        Varianza muestral: ${varianzaMuestral.toFixed(2)}
+    `;
+}
+</script>
+
+</body>
+</html>
